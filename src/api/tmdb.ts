@@ -5,8 +5,8 @@ import type {
   TrendingResponse,
 } from "./types";
 
-const BASE_URL = "https://developer.themoviedb.org/reference";
-const API_KEY = import.meta.env.API_KEY;
+const BASE_URL = "https://api.themoviedb.org/3";
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 const getHeaders = () => {
   return {
@@ -24,16 +24,16 @@ const fetchFromTMDB = async <T>(
   }
 
   const queryParams = new URLSearchParams({
-    api_key: API_KEY,
     language: "en-US",
     ...params,
   });
 
   const url = `${BASE_URL}${endpoint}?${queryParams.toString()}`;
+  const headers = getHeaders();
 
   const response = await fetch(url, {
     method: "GET",
-    headers: getHeaders(),
+    headers,
   });
 
   if (!response.ok) {

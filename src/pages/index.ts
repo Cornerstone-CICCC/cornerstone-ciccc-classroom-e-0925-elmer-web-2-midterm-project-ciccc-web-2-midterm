@@ -1,2 +1,2 @@
-export { Home } from "./Home";
-export { About } from "./About";
+export { Home } from "./Home/Home";
+export { About } from "./About/About";

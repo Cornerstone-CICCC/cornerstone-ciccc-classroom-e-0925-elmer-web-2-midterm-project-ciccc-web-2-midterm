@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Home, About } from "./pages/index";
+import { Home, About } from "./pages";
 
 function App() {
   return (
