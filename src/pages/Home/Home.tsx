@@ -1,5 +1,6 @@
 import React from "react";
 import { useTrendingMovies } from "./hooks";
+import { MovieCard } from "@/components/MovieCard/MovieCard";
 
 export const Home: React.FC = () => {
   const { data, isLoading, error } = useTrendingMovies();
@@ -14,10 +15,10 @@ export const Home: React.FC = () => {
 
   return (
     <>
-      <h1>Home</h1>
+      <h1>Trending Movies</h1>
       <div>
         {data?.results.map((movie) => (
-          <div key={movie.id}>{movie.title}</div>
+          <MovieCard key={movie.id} movie={movie} />
         ))}
       </div>
     </>
