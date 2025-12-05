@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popcorn Space</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- font awesome -->
+  <script
+    src="https://kit.fontawesome.com/1cca408388.js"
+    crossorigin="anonymous"
+  ></script>
+    
+  <!-- google font  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Momo+Trust+Sans:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- EmailJS is added below -->
+  <script type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+  <script type="text/javascript">
+      (function(){
+        emailjs.init({
+          publicKey: "bn-ahlbLG1ybVuqvD",  //Change this publickey to your own
+        });
+      })();
+  </script>
+</head>
+
+<!--
+Mobile screen first!!!
+1. Header: nav-bar(humberger icon), logo&name, and search-bar
+2. Main: movies or TV shows with colum repeat(2, 1fr)
+3. Footer: logo without name, nav-bar 
+
+Desktop screen second
+1. Header: logo&name, nav-bar horizontal and search-bar bigger and thicker
+2. Main: movies or TV shows with colum repeat(2, 1fr)
+3. Footer: logo&name, nav-bar
+-->
+<body>
+  <header>
+    <div class="top-bar">
+      <!-- <nav id="nav"> -->
+        <div class="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      <!-- </nav> -->
+      <div class="logo-div-mobile">
+        <h1 class="logo">Popcorn Space</h1>
+      </div>
+
+      <div class="brightnessChange">
+        <button id="brightnessButton-mobile">
+          <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+        </button>
+      </div>
+      <!-- This section will be hidden on mobile screen, show this when the screen size is desktop 1440px -->
+      <section class="desktop-screen-nav">
+        <div class="logo-div-desktop">
+          <img src="./popcorn-space-images/Pasted Graphic.png" alt="logo-img">
+          <!-- <h1 class="logo">Popcorn Space</h1> -->
+        </div>
+        <ul class="navbar-desktop">
+          <li><a href="#main">Home</a></li>
+          <li><a href="">Movies</a></li>
+          <li><a href="">TV Shows</a></li>
+          <li><a href="">About us</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+
+        <form class="form-desktop" action="">
+          <p class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></p>
+          <input type="text" placeholder="Search your favorite" id="search-desktop">
+        </form>
+
+        <div class="brightnessChange-desktop">
+          <button id="brightnessButton-desktop">
+            <p class="moon-icon"><i class="fa-regular fa-moon"></i></p>
+          </button>
+        </div>
+      </section>
+
+    </div>
+    <form class="form-mobile"  action="">
+      <p class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></p>
+      <input type="text" placeholder="Search your favorite" id="search-mobile">
+    </form>
+
+    <div class="off-screen-menu">
+      <ul class="menu-list">
+        <li><a href="#main">Home</a></li>
+        <li><a href="">Movies</a></li>
+        <li><a href="">TV Shows</a></li>
+        <li><a href="">About us</a></li>
+        <li><a href="">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <div class="movie">
+      <img src="./popcorn-space-images/ex1.jpeg" alt="cinderella_img_examole">
+
+      <div class="movie-info">
+        <h4 id="title">Cinderella</h4>
+        <button class="btn-overview">more detail</button>
+      </div>
+
+      <div class="overview">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Minima consequuntur quis obcaecati eligendi sit. Quod ex, laboriosam minus, eaque amet ullam non a expedita eveniet dolor sunt voluptate ad sit.
+        </p>
+      </div>
+    </div>
+  </main>
+
+
+  <footer>
+    <section class="footer-nav">
+        <div class="logo-div">
+          <img src="./popcorn-space-images/Pasted Graphic.png" alt="logo-img">
+          <h1 class="logo">Popcorn Space</h1>
+        </div>
+        <ul class="navbar-footer">
+          <li><a href="#main">Home</a></li>
+          <li><a href="">Movies</a></li>
+          <li><a href="">TV Shows</a></li>
+          <li><a href="">About us</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+
+        <p class="copyright">Copyrights&copy; Suzuna Arakaki 2025</p>
+      </section>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>
