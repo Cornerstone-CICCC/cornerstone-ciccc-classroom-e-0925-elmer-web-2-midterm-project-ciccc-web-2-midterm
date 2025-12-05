@@ -288,11 +288,11 @@ body {
 
 
   // MAIN --------------------------------------------------
-  main {
+  #main {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    scroll-margin-top: 128px;
+    scroll-margin-top: 160px;
 
     .movie {
       width: 40%;
@@ -360,7 +360,7 @@ body {
   }
 
   @media screen and (min-width: 768px) {
-    main {
+    #main {
       .movie {
         width: 20%;
         margin: 0.5rem;
@@ -375,7 +375,7 @@ body {
   }
 
   @media screen and (min-width: 1440px) {
-    main {
+    #main {
       display: flex;
       justify-content: center;
       margin: auto;
