@@ -1,23 +1,46 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import tseslint from 'typescript-eslint'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import globals from "globals";
+import pluginJs from "@eslint/js";
+import tsEsLint from "typescript-eslint";
+import pluginReact from "eslint-plugin-react";
+import pluginHooks from "eslint-plugin-react-hooks";
+import pluginRefresh from "eslint-plugin-react-refresh";
+import { defineConfig } from "eslint/config";
+import configPrettier from "eslint-config-prettier";
+
+// React Config
+const reactConfig = {
+  name: "React Config",
+  files: ["src/**/*.{js,ts,jsx,tsx}"],
+  settings: {
+    react: { version: "detect" },
+  },
+  plugins: {
+    react: pluginReact,
+    "react-hooks": pluginHooks,
+    "react-refresh": pluginRefresh,
+  },
+  rules: {
+    ...pluginReact.configs.flat.recommended.rules,
+    ...pluginHooks.configs.recommended.rules,
+    ...pluginRefresh.configs.recommended.rules,
+    "react/jsx-uses-react": "off",
+    "react/react-in-jsx-scope": "off",
+  },
+};
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  { files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"] },
+  { ignores: ["{dist,build,public,node_modules}/**", "**/*.config.*"] },
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
     languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        ...globals.es2025,
+      },
     },
   },
-])
+  pluginJs.configs.recommended,
+  tsEsLint.configs.recommended,
+  reactConfig,
+  configPrettier, // it should be the last config so that it overrides other configs
+]);

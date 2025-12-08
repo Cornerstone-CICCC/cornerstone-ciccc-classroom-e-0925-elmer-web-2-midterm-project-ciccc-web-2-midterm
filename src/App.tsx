@@ -1,18 +1,54 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { MainLayout } from "@/layouts/MainLayout/MainLayout";
-import { Home, About } from "./pages";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Outlet,
+  Navigate,
+} from "react-router-dom";
+import { MainLayout } from "@/components/layout/main-layout";
+import {
+  Home,
+  About,
+  SearchResults,
+  homeLoader,
+  searchResultsLoader,
+} from "./pages";
+
+const Layout = () => {
+  return (
+    <MainLayout>
+      <Outlet />
+    </MainLayout>
+  );
+};
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: "*",
+        element: <Navigate to="/" replace={true} />,
+      },
+      {
+        path: "/",
+        element: <Home />,
+        loader: homeLoader,
+      },
+      {
+        path: "/about",
+        element: <About />,
+      },
+      {
+        path: "/search",
+        element: <SearchResults />,
+        loader: searchResultsLoader,
+      },
+    ],
+  },
+]);
 
 function App() {
-  return (
-    <Router>
-      <MainLayout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </MainLayout>
-    </Router>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

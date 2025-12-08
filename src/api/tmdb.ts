@@ -17,7 +17,7 @@ const getHeaders = () => {
 
 const fetchFromTMDB = async <T>(
   endpoint: string,
-  params: Record<string, string> = {}
+  params: Record<string, string> = {},
 ): Promise<T> => {
   if (!API_KEY) {
     throw new Error("TMDB API Key is missing");
@@ -38,7 +38,7 @@ const fetchFromTMDB = async <T>(
 
   if (!response.ok) {
     throw new Error(
-      `TMDB API Error: ${response.status} ${response.statusText}`
+      `TMDB API Error: ${response.status} ${response.statusText}`,
     );
   }
 
@@ -46,22 +46,22 @@ const fetchFromTMDB = async <T>(
 };
 
 export const fetchTrendingMovies = async (
-  timeWindow: "day" | "week" = "day"
+  timeWindow: "day" | "week" = "day",
 ): Promise<TrendingResponse<Movie>> => {
   return fetchFromTMDB<TrendingResponse<Movie>>(
-    `/trending/movie/${timeWindow}`
+    `/trending/movie/${timeWindow}`,
   );
 };
 
 export const fetchTrendingTV = async (
-  timeWindow: "day" | "week" = "day"
+  timeWindow: "day" | "week" = "day",
 ): Promise<TrendingResponse<TVShow>> => {
   return fetchFromTMDB<TrendingResponse<TVShow>>(`/trending/tv/${timeWindow}`);
 };
 
 export const searchMulti = async (
   query: string,
-  page: number = 1
+  page: number = 1,
 ): Promise<TrendingResponse<MultiSearchResult>> => {
   return fetchFromTMDB<TrendingResponse<MultiSearchResult>>("/search/multi", {
     query,
