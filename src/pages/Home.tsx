@@ -37,7 +37,7 @@ export const Home = () => {
         <h2 className="mb-6 border-l-4 border-sky-500 pl-4 text-3xl font-bold text-gray-800 dark:text-white">
           Trending Movies
         </h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {moviesData.results.slice(0, visibleMovies).map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
@@ -56,7 +56,7 @@ export const Home = () => {
           Trending TV Shows
         </h2>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {tvData.results.slice(0, visibleTV).map((show) => (
             <MovieCard key={show.id} movie={show} />
           ))}

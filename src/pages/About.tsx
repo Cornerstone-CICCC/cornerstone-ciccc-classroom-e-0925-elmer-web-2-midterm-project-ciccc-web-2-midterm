@@ -75,12 +75,14 @@ export const About = () => {
 
       <section className="mb-16">
         <h2 className="mb-6 flex items-center gap-2 border-l-4 border-sky-500 pl-4 text-2xl font-semibold">
-          Room for improvement
+          Room for improvement if it&apos;s real development
         </h2>
         <ul className="text-muted-foreground list-disc pl-6">
+          <li>UI / UX</li>
           <li>Implement more robust error handling</li>
           <li>Add unit and integration tests</li>
           <li>Optimize performance and accessibility</li>
+          <li>Consider SEO</li>
         </ul>
       </section>
     </div>
